@@ -1,0 +1,26 @@
+* #ignore everything
+
+!*.py
+!README.md
+!.gitignore
+
+
+#ignore VS Code settings
+.vscode/
+
+#ignore Python cache/compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+#ignore environment/venv folders
+.venv/
+env/
+venv/
+
+#ignore datasets
+datasets/
+
+#ignore generated csv output hardcoded as "stats"
+stats.csv
