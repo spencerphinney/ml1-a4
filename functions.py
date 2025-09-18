@@ -7,17 +7,95 @@ import seaborn as sns
 from sklearn.linear_model import LogisticRegression
 
 def load_data():
-    pass # erase these lines and create this function
-         # similar to what you did in the previous homework
+    
+    print("WDBC Analysis\n")
+    
+     
+    # Load labels that correspond to features line for line
+    # The labels are B for benign and M for malignant
+    labels = pd.read_csv('wdbc-labels.csv', header=None)
+    
+  
+    # Load breast cancer dataset from sklearn
+    data = load_breast_cancer()
+
+    # Convert the dataset to a pandas DataFrame
+    df = pd.DataFrame(data.data, columns=data.feature_names)
+    
+    # Adds labels to features by extracting the second column of the
+    # labels data frame and adds it to new column in original dataframe
+    # using a new column label called "label."
+    df['label'] = labels[1]
+    
+    # Display the shape, head, and tail to verify
+    # the data loaded properly.
+    print(df.shape)
+    print(df.head())
+    print(df.tail())
+    
+    return df
 
 def basic_stats(df):
-    pass # erase these lines and create this function
-         # similar to what you did in the previous homework
+    """
+    This function accepts a pandas DataFrame and returns a dictionary
+    containing basic descriptive statistics.
 
+    @param df : pandas.DataFrame
+        The input dataframe. Non-numeric columns will be excluded from 
+        calculations of min, max, mean, and standard deviation.
+
+    @return dict
+        A dictionary with the following keys:
+            - 'num_rows' (int): number of rows in the dataframe
+            - 'num_columns' (int): number of columns in the dataframe
+            - 'column_names' (list of str): list of column names
+            - 'mins' (dict): column-wise minimum values for numeric columns
+            - 'maxs' (dict): column-wise maximum values for numeric columns
+            - 'means' (dict): column-wise mean values for numeric columns
+            - 'stds' (dict): column-wise standard deviations for numeric columns
+
+    @exception None
+        This function does not explicitly raise exceptions, but may 
+        propagate pandas/numpy errors if the input is invalid 
+        (e.g., not a DataFrame).
+
+    @note
+        It is common to slice the DataFrame before passing it in, 
+        if you want to exclude certain columns (e.g., label columns in 
+        machine learning datasets).
+    """
+
+    stats = {
+        'num_rows': df.shape[0],
+        'num_columns': df.shape[1],
+        'column_names': df.columns.tolist(),
+        'mins': df.min().to_dict(),
+        'maxs': df.max().to_dict(),
+        'means': df.mean().to_dict(),
+        'stds': df.std().to_dict()
+    }
+    return stats
 
 def save_stats(stats, filename='stats.csv'):
-    pass # erase these lines and create this function
-         # similar to what you did in the previous homework
+    """
+    Saves the stats dictionary to a CSV using Pandas (bonus method).
+
+    @param stats : dictionary containing stats computed by basic_stats()
+    @param filename : name of the CSV file to save (default "stats.csv")
+
+    @return na
+    """
+
+    # Convert the dictionary to a DataFrame
+    df_stats = pd.DataFrame({
+        'Min': stats['mins'],
+        'Max': stats['maxs'],
+        'Mean': stats['means'],
+        'Std': stats['stds']
+    })
+
+    # Save to CSV (labels are row index)
+    df_stats.to_csv(filename)
 
 def visualize_data(df, filename):
     # This function is completed for you
