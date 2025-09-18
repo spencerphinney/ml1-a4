@@ -22,5 +22,10 @@ venv/
 #ignore datasets
 datasets/
 
-#ignore generated csv output hardcoded as "stats"
-stats.csv
+# Ignore generated CSV files, but keep the labels
+*.csv
+!wdbc-labels.csv
+
+# Ignore generated plots/images
+*.png
+
