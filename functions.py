@@ -98,9 +98,31 @@ def save_stats(stats, filename='stats.csv'):
     df_stats.to_csv(filename)
 
 def visualize_data(df, filename):
-    # This function is completed for you
-    # study it and then replace this comment
-    # with a proper function comment header
+    """
+    Generates and saves multiple visualizations for exploratory data analysis.
+
+    @param df : pandas.DataFrame
+        The input DataFrame containing the WDBC dataset. Must include 
+        'mean radius', 'mean texture', 'mean perimeter', 'mean area', and 'label' columns.
+    @param filename : str
+        Base string used as the prefix for saving plots. Each plot will be saved 
+        as a PNG file with a descriptive suffix.
+
+    @return None
+
+    @details
+        This function creates and saves the following visualizations:
+        - Histogram of 'mean radius'
+        - Boxplot of 'mean texture' grouped by 'label'
+        - Pairplot of selected features with color-coded labels
+
+        The plots are saved as PNG files in the current working directory, with 
+        filenames prefixed by the provided `filename`.
+
+    @note
+        This function saves figures to disk and does not display them interactively.
+        Ensure seaborn and matplotlib are properly installed before calling this function.
+    """
 
     # Histogram of a feature
     plt.figure(figsize=(10, 6))
