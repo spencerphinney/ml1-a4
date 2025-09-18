@@ -11,7 +11,11 @@ df = fn.load_data()
 print("Data loaded successfully.")
 
 # create basic statistics for the whole data set
-stats = fn.basic_stats(df)
+# Note: Passing df.iloc[:, :-1] to basic_stats to exclude the label column.
+# This keeps consistency with the previous assignment’s approach
+# instead of refactoring basic_stats to handle labels internally.
+# Original: stats = fn.basic_stats(df)  # left here for easy reversion
+stats = fn.basic_stats(df.iloc[:, :-1])  # exclude label column for numeric stats
 fn.save_stats(stats, 'data_stats.csv')
 print("Basic statistics saved to data_stats.csv.")
 
@@ -30,9 +34,13 @@ test_set.to_csv('test_set.csv', index=False)
 print("Train and test sets saved as train_set.csv and test_set.csv.\n")
 
 # generate and save stats for train and test
-train_stats = fn.basic_stats(train_set)
+# Consistency choice: exclude label column manually instead of changing basic_stats.
+# Original: train_stats = fn.basic_stats(train_set)  # left here for easy reversion
+train_stats = fn.basic_stats(train_set.iloc[:, :-1])
 fn.save_stats(train_stats, 'train_stats.csv')
-test_stats = fn.basic_stats(test_set)
+# Consistency choice: exclude label column manually instead of changing basic_stats.
+# Original: test_stats = fn.basic_stats(test_set)  # left here for easy reversion
+test_stats = fn.basic_stats(test_set.iloc[:, :-1])
 fn.save_stats(test_stats, 'test_stats.csv')
 print("Train and test set statistics saved as train_stats.csv and test_stats.csv.\n")
 
