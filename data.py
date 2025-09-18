@@ -15,9 +15,9 @@ stats = fn.basic_stats(df)
 fn.save_stats(stats, 'data_stats.csv')
 print("Basic statistics saved to data_stats.csv.")
 
+
 # visualize the whole data set
-######## UNCOMMENT THIS NEXT LINE WHEN READY ############
-#fn.visualize_data(df, 'data_stats')
+fn.visualize_data(df, 'data_stats')
 print("Visualizations generated and saved as PNG files.")
 
 # split data for training and testing
