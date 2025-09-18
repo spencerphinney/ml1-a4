@@ -36,7 +36,7 @@ test_stats = fn.basic_stats(test_set)
 fn.save_stats(test_stats, 'test_stats.csv')
 print("Train and test set statistics saved as train_stats.csv and test_stats.csv.\n")
 
+
 # visualize train and test set
-######## UNCOMMENT THESE LINES WHEN READY ############
-#fn.visualize_data(train_set, 'train_stats')
-#fn.visualize_data(test_set, 'test_stats')
+fn.visualize_data(train_set, 'train_stats')
+fn.visualize_data(test_set, 'test_stats')
