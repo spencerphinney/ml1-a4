@@ -23,10 +23,10 @@ print("Visualizations generated and saved as PNG files.")
 # split data for training and testing
 train_set, test_set = fn.shuffle_and_split_data(df, 0.15)
 
+
 # save train and test set
-######## UNCOMMENT THESE LINES WHEN READY ############
-#train_set.to_csv('train_set.csv', index=False)
-#test_set.to_csv('test_set.csv', index=False)
+train_set.to_csv('train_set.csv', index=False)
+test_set.to_csv('test_set.csv', index=False)
 print("Train and test sets saved as train_set.csv and test_set.csv.\n")
 
 # generate and save stats for train and test
