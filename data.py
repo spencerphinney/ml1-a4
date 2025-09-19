@@ -1,3 +1,11 @@
+# ################################################
+# Name: David Phinney
+# Assignment: Simple Data Modeling and Evaluation
+# Purpose: To recreate what we learned in the last
+#          assignment and then add modeling and 
+#          evaluation.
+# ###############################################
+
 #!.venv/bin/python
 
 import pandas as pd
