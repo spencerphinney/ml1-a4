@@ -193,6 +193,20 @@ def evaluate_model(model, test):
     }
     return metrics
 
-def save_metrics(metrics, filename):
-    pass # erase these line and create this function
-         # similar to what you did in the save_stats function
+def save_metrics(metrics, filename='model_metrics.csv'):
+    """
+    Saves the model evaluation metrics dictionary to a CSV using Pandas.
+
+    @param metrics : dict
+        Dictionary containing metrics returned by evaluate_model().
+    @param filename : str
+        Name of the CSV file to save (default "model_metrics.csv").
+
+    @return None
+    """
+    # Convert dictionary to single-row DataFrame with metrics as columns
+    df_metrics = pd.DataFrame([metrics])
+
+    # Save to CSV
+    df_metrics.to_csv(filename, index=False)
+
