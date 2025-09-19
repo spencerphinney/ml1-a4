@@ -13,6 +13,25 @@ from sklearn.datasets import load_breast_cancer
 import functions as fn
 
 def main():
+    """
+    Main driver function for loading training and test data, training
+    a logistic regression model, evaluating it, and saving the metrics.
+
+    @param None
+        This function does not take any parameters.
+
+    @return None
+        Outputs evaluation metrics to console and saves them to 'model_metrics.csv'.
+
+    @exception None
+        May propagate exceptions from pandas or scikit-learn functions
+        if input CSVs are missing or invalid.
+
+    @note
+        Expects 'train_set.csv' and 'test_set.csv' to exist in the working directory.
+        Calls `train_model()` and `evaluate_model()` from functions module.
+    """
+
     print("WDBC Modeling\n")
 
     # Load data from train_set.csv

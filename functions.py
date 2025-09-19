@@ -14,7 +14,26 @@ import seaborn as sns
 from sklearn.linear_model import LogisticRegression
 
 def load_data():
-    
+    """
+    Loads the WDBC dataset and corresponding labels, combines them into
+    a single pandas DataFrame, and prints basic verification info.
+
+    @param None
+        This function does not take any parameters.
+
+    @return pandas.DataFrame
+        A DataFrame containing numeric features from the breast cancer dataset
+        along with a 'label' column (B = benign, M = malignant).
+
+    @exception None
+        May propagate pandas or scikit-learn errors if CSV files are missing
+        or the sklearn dataset fails to load.
+
+    @note
+        Labels are loaded from 'wdbc-labels.csv' and added as a new column
+        in the DataFrame. Shape, head, and tail are printed for verification.
+    """
+
     print("WDBC Analysis\n")
     
      
@@ -170,6 +189,7 @@ def shuffle_and_split_data(data, test_ratio):
     @note
         Uses numpy permutation to randomly shuffle row indices before splitting.
     """
+    
     shuffled_indices = np.random.permutation(len(data))
     test_set_size = int(len(data) * test_ratio)
     test_indices = shuffled_indices[:test_set_size]
@@ -178,6 +198,24 @@ def shuffle_and_split_data(data, test_ratio):
 
 
 def train_model(train):
+    """
+    Trains a logistic regression model on the provided training dataset.
+
+    @param train : pandas.DataFrame
+        The input training DataFrame. Must include a 'label' column
+        for classification and numeric feature columns for model training.
+
+    @return sklearn.linear_model.LogisticRegression
+        The trained logistic regression model.
+
+    @exception None
+        May propagate scikit-learn exceptions if the input DataFrame is invalid.
+
+    @note
+        This function assumes the target column is named 'label' and all
+        other columns are numeric features.
+    """
+
     # linear regression model
     model = LogisticRegression(max_iter=10000)
     X_train = train.drop(columns=['label'])
@@ -186,6 +224,32 @@ def train_model(train):
     return model
 
 def evaluate_model(model, test):
+    """
+    Evaluates a trained classification model on a test dataset and computes
+    standard performance metrics.
+
+    @param model : sklearn estimator
+        The trained classification model (e.g., LogisticRegression).
+    
+    @param test : pandas.DataFrame
+        Test DataFrame containing features and a 'label' column for evaluation.
+
+    @return dict
+        A dictionary containing the following metrics:
+            - 'accuracy' (float): overall accuracy
+            - 'precision' (float): precision for positive class
+            - 'recall' (float): recall for positive class
+            - 'f1_score' (float): F1 score for positive class
+
+    @exception None
+        May propagate scikit-learn exceptions if the input DataFrame is invalid
+        or predictions cannot be made.
+
+    @note
+        Assumes the target column is named 'label' and all other columns
+        are numeric features.
+    """
+
     from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
     X_test = test.drop(columns=['label'])
@@ -211,6 +275,7 @@ def save_metrics(metrics, filename='model_metrics.csv'):
 
     @return None
     """
+    
     # Convert dictionary to single-row DataFrame with metrics as columns
     df_metrics = pd.DataFrame([metrics])
 
