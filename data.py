@@ -10,6 +10,9 @@ print("WDBC Data Analysis\n")
 df = fn.load_data()
 print("Data loaded successfully.")
 
+# Convert labels to numeric for modeling (B -> 0, M -> 1)
+df['label'] = df['label'].map({'B': 0, 'M': 1})
+
 # create basic statistics for the whole data set
 # Note: Passing df.iloc[:, :-1] to basic_stats to exclude the label column.
 # This keeps consistency with the previous assignment’s approach
